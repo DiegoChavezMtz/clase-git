@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistema de Control de Versiones · Git</title>
+  <meta name="description" content="Presentación interactiva sobre sistemas de control de versiones y Git, con terminal para practicar comandos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ============================== HUD ============================== -->
+<header class="hud">
+  <button class="hud-logo" id="btnIndex" title="Índice de diapositivas (I)">
+    <img src="assets/sprites/gitFolder.png" alt="" /> <span>DEVQUEST</span>
+  </button>
+  <div class="hud-title" id="hudTitle">Sistema de control de versiones</div>
+  <div class="hud-nav">
+    <button id="btnPrev" title="Anterior (←)" aria-label="Diapositiva anterior">◀</button>
+    <span id="counter">1 / 1</span>
+    <button id="btnNext" title="Siguiente (→)" aria-label="Diapositiva siguiente">▶</button>
+  </div>
+  <button class="hud-btn" id="btnTerm" title="Mostrar/ocultar terminal (T)">&gt;_ Terminal</button>
+  <button class="hud-btn" id="btnFull" title="Pantalla completa (F)">⛶</button>
+</header>
+
+<main class="app" id="app">
+  <!-- ============================ ESCENARIO ============================ -->
+  <section class="stage" id="stage" aria-live="polite">
+
+    <!-- 1 · Portada -->
+    <section class="slide" data-title="Portada" data-hints="help|ls|git --version">
+      <div class="sky"><img class="sky-cloud c1" src="assets/sprites/cloud.png" alt="" /><img class="sky-cloud c2" src="assets/sprites/cloud.png" alt="" /></div>
+      <div class="slide-inner center">
+        <div class="cover">
+          <img class="sprite cover-folder bob" src="assets/sprites/folder.png" alt="" />
+          <div class="cover-text">
+            <h1 class="title xl glitch-in">Sistema de control<br />de versiones</h1>
+            <p class="cover-sub">GIT</p>
+          </div>
+          <img class="cover-git spin-in" src="assets/img/git-icon.png" alt="Logo de Git" />
+        </div>
+        <p class="press blink">Presiona <kbd>→</kbd> para avanzar · usa la terminal de la derecha ➜</p>
+      </div>
+      <div class="ground grass"></div>
+    </section>
+
+    <!-- 2 · Dos problemas -->
+    <section class="slide" data-title="Dos problemas">
+      <img class="deco icicle l" src="assets/sprites/icicle.png" alt="" />
+      <img class="deco icicle r" src="assets/sprites/icicle.png" alt="" />
+      <div class="slide-inner center">
+        <h2 class="title">Existen 2 problemas al<br />gestionar un proyecto<br />de software</h2>
+        <div class="problems">
+          <div class="problem step"><img class="sprite" src="assets/sprites/blockA.png" alt="A" /><span>Conservar las versiones anteriores de un proyecto</span></div>
+          <div class="problem step"><img class="sprite" src="assets/sprites/blockB.png" alt="B" /><span>Trabajar en conjunto con otras personas</span></div>
+        </div>
+      </div>
+      <div class="ground stone"></div>
+    </section>
+
+    <!-- 3 · Problema A -->
+    <section class="slide" data-title="A · Versiones anteriores">
+      <div class="slide-inner">
+        <div class="problem head"><img class="sprite" src="assets/sprites/blockA.png" alt="A" /><span>Conservar las versiones anteriores de un proyecto</span></div>
+        <div class="folders-chaos">
+          <figure style="--i:0"><img src="assets/sprites/folder.png" alt="" /><figcaption>Proyecto Final</figcaption></figure>
+          <figure style="--i:1"><img src="assets/sprites/folder.png" alt="" /><figcaption>Proyecto Final-Final</figcaption></figure>
+          <figure style="--i:2"><img src="assets/sprites/folder.png" alt="" /><figcaption>Proyecto el bueno</figcaption></figure>
+          <figure style="--i:3"><img src="assets/sprites/folder.png" alt="" /><figcaption>Proyecto funciona local</figcaption></figure>
+          <figure style="--i:4"><img src="assets/sprites/folder.png" alt="" /><figcaption>Proyecto antes de entrega</figcaption></figure>
+          <figure style="--i:5"><img src="assets/sprites/folder.png" alt="" /><figcaption>Proyecto para desplegar</figcaption></figure>
+          <figure style="--i:6"><img src="assets/sprites/folder.png" alt="" /><figcaption>Proyecto antes de cambios</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Problema B: 1 dev -->
+    <section class="slide" data-title="B · 1 Dev">
+      <div class="slide-inner">
+        <div class="problem head"><img class="sprite" src="assets/sprites/blockB.png" alt="B" /><span>Trabajar en conjunto con otras personas</span></div>
+        <h3 class="title sm center-text">1 DEV</h3>
+        <div class="one-dev">
+          <img class="sprite walker" src="assets/sprites/dev1.png" alt="Desarrollador" />
+          <div class="mods">
+            <figure><img src="assets/sprites/mod1.png" alt="" /><b>1</b><figcaption>Modulo</figcaption></figure>
+            <img class="sprite arr" src="assets/sprites/arrowOrange.png" alt="" />
+            <figure><img src="assets/sprites/mod1.png" alt="" /><b>2</b><figcaption>Modulo</figcaption></figure>
+            <img class="sprite arr" src="assets/sprites/arrowOrange.png" alt="" />
+            <figure><img src="assets/sprites/mod1.png" alt="" /><b>3</b><figcaption>Modulo</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <img class="deco rock" src="assets/sprites/rock.png" alt="" />
+      <div class="ground grass"></div>
+    </section>
+
+    <!-- 5 · 2 devs -->
+    <section class="slide" data-title="B · 2 Devs">
+      <div class="slide-inner">
+        <h3 class="title sm center-text">2 DEVS</h3>
+        <div class="two-devs">
+          <div class="dev-col">
+            <div class="dev-mod"><img class="sprite who" src="assets/sprites/girl.png" alt="Dev A" /><figure><img src="assets/sprites/modA.png" alt="Módulo A" /><figcaption>Modulo</figcaption></figure><img class="sprite arr go" src="assets/sprites/arrowGreen.png" alt="" /></div>
+            <div class="dev-mod"><img class="sprite who" src="assets/sprites/boy2.png" alt="Dev B" /><figure><img src="assets/sprites/modB.png" alt="Módulo B" /><figcaption>Modulo</figcaption></figure><img class="sprite arr go" src="assets/sprites/arrowGreen.png" alt="" /></div>
+          </div>
+          <figure class="mod-c"><img src="assets/sprites/modC.png" alt="Módulo C" /><figcaption>Modulo</figcaption></figure>
+          <img class="sprite arr go step" src="assets/sprites/arrowGreen.png" alt="" />
+          <div class="bomb-wrap step"><img class="sprite bomb" src="assets/sprites/bomb.png" alt="Bomba" /><span class="boom"></span></div>
+        </div>
+      </div>
+      <div class="ground grass"></div>
+    </section>
+
+    <!-- 6 · ¿Qué es un SCV? -->
+    <section class="slide" data-title="¿Qué es un SCV?">
+      <img class="deco vine l" src="assets/sprites/vine.png" alt="" /><img class="deco vine r" src="assets/sprites/vine.png" alt="" />
+      <div class="slide-inner center">
+        <h2 class="title">¿Qué es un sistema de<br />control de versiones?</h2>
+        <div class="bubble"><p class="typewrite">Es un software que controla y organiza los distintos cambios que se realicen sobre uno o varios documentos. Tiene la capacidad de guardar el historial de cambios realizados y en cualquier momento restaurar a un cambio anterior.</p><cite>— Durante —</cite></div>
+      </div>
+      <img class="deco cactus l" src="assets/sprites/cactus.png" alt="" /><img class="deco cactus r" src="assets/sprites/cactus.png" alt="" />
+      <div class="ground grasstop"></div>
+    </section>
+
+    <!-- 7 · Centralizados -->
+    <section class="slide" data-title="SCV centralizados">
+      <div class="slide-inner">
+        <h2 class="title md center-text">Sistemas de control de<br />versiones centralizados</h2>
+        <div class="net central">
+          <svg viewBox="0 0 640 330" preserveAspectRatio="none" aria-hidden="true">
+            <path id="cl1" d="M320 120 L80 140" /><path id="cl2" d="M320 120 L560 140" />
+            <path id="cl3" d="M320 120 L205 275" /><path id="cl4" d="M320 120 L435 275" />
+            <circle r="5" class="pkt"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#cl1" /></animateMotion></circle>
+            <circle r="5" class="pkt"><animateMotion dur="2.2s" begin=".5s" repeatCount="indefinite"><mpath href="#cl2" /></animateMotion></circle>
+            <circle r="5" class="pkt"><animateMotion dur="2.2s" begin="1s" repeatCount="indefinite"><mpath href="#cl3" /></animateMotion></circle>
+            <circle r="5" class="pkt"><animateMotion dur="2.2s" begin="1.5s" repeatCount="indefinite"><mpath href="#cl4" /></animateMotion></circle>
+          </svg>
+          <img class="n tower" style="left:50%;top:24%" src="assets/sprites/tower.png" alt="Servidor central" />
+          <img class="n spark" style="left:31%;top:40%" src="assets/sprites/spark.png" alt="" />
+          <img class="n spark" style="left:68%;top:40%" src="assets/sprites/spark.png" alt="" />
+          <img class="n spark" style="left:41%;top:60%" src="assets/sprites/spark.png" alt="" />
+          <img class="n spark" style="left:58%;top:60%" src="assets/sprites/spark.png" alt="" />
+          <img class="n ch" style="left:9%;top:42%" src="assets/sprites/charBoy.png" alt="" />
+          <img class="n ch" style="left:91%;top:42%" src="assets/sprites/charRed.png" alt="" />
+          <img class="n ch" style="left:31%;top:86%" src="assets/sprites/charBlonde.png" alt="" />
+          <img class="n ch" style="left:69%;top:86%" src="assets/sprites/charGreen.png" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · Distribuidos -->
+    <section class="slide" data-title="SCV distribuidos">
+      <div class="slide-inner">
+        <h2 class="title md center-text">Sistemas de control de<br />versiones distribuidos</h2>
+        <div class="net distributed">
+          <svg viewBox="0 0 640 330" preserveAspectRatio="none" aria-hidden="true">
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2b2250" /></marker></defs>
+            <path id="dl1" d="M300 130 L120 140" marker-end="url(#ah)" /><path id="dl2" d="M340 130 L520 140" marker-end="url(#ah)" />
+            <path id="dl3" d="M305 160 L225 245" marker-end="url(#ah)" /><path id="dl4" d="M335 160 L415 245" marker-end="url(#ah)" />
+            <circle r="5" class="pkt b"><animateMotion dur="2s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#dl1" /></animateMotion></circle>
+            <circle r="5" class="pkt b"><animateMotion dur="2s" begin=".4s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#dl2" /></animateMotion></circle>
+            <circle r="5" class="pkt b"><animateMotion dur="2s" begin=".8s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#dl3" /></animateMotion></circle>
+            <circle r="5" class="pkt b"><animateMotion dur="2s" begin="1.2s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#dl4" /></animateMotion></circle>
+          </svg>
+          <img class="n tower" style="left:50%;top:24%" src="assets/sprites/tower.png" alt="Servidor" />
+          <img class="n tsm" style="left:5%;top:42%" src="assets/sprites/towerSmall.png" alt="" /><img class="n ch" style="left:12%;top:42%" src="assets/sprites/charBoy.png" alt="" />
+          <img class="n ch" style="left:88%;top:42%" src="assets/sprites/charRed.png" alt="" /><img class="n tsm" style="left:95%;top:42%" src="assets/sprites/towerSmall.png" alt="" />
+          <img class="n tsm" style="left:24%;top:86%" src="assets/sprites/towerSmall.png" alt="" /><img class="n ch" style="left:31%;top:86%" src="assets/sprites/charBlonde.png" alt="" />
+          <img class="n ch" style="left:68%;top:86%" src="assets/sprites/charGreen.png" alt="" /><img class="n tsm" style="left:75%;top:86%" src="assets/sprites/towerSmall.png" alt="" />
+        </div>
+        <p class="caption">Cada persona tiene una <b>copia completa</b> del repositorio (y de su historial).</p>
+      </div>
+    </section>
+
+    <!-- 9 · Historia -->
+    <section class="slide" data-title="Un poco de historia">
+      <div class="slide-inner center">
+        <div class="timeline">
+          <div class="tl-row"><img class="tl-logo" src="assets/img/linux.png" alt="Linux" /><span class="tl-year">1991-2002</span><span class="tl-txt">Parches y archivos</span></div>
+          <div class="tl-row step"><img class="tl-logo bk" src="assets/img/bitkeeper.png" alt="BitKeeper" /><span class="tl-year">2002</span><span class="tl-txt">Sistema de control de versiones distribuido</span></div>
+          <div class="tl-row step breakup"><span class="tl-logo"></span><span class="tl-year">2005</span><span class="tl-txt">Rompen relaciones BitKeeper y Linux <span class="crack">💔</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · Linus -->
+    <section class="slide" data-title="Linus Torvalds">
+      <div class="slide-inner">
+        <div class="linus">
+          <div class="linus-list">
+            <p class="lead">Características buscadas:</p>
+            <ul class="pix-list">
+              <li class="step">Velocidad</li>
+              <li class="step">Diseño sencillo</li>
+              <li class="step">Gran soporte para desarrollo no lineal (miles de ramas paralelas)</li>
+              <li class="step">Completamente distribuido</li>
+              <li class="step">Capaz de manejar grandes proyectos (como el kernel de Linux) eficientemente (velocidad y tamaño de los datos)</li>
+            </ul>
+          </div>
+          <div class="linus-card">
+            <div class="flip">
+              <figure class="front"><img src="assets/img/linus.png" alt="Linus Torvalds" /><figcaption>Linus Torvalds</figcaption></figure>
+              <figure class="back"><img src="assets/img/git-logo.png" alt="git" /></figure>
+            </div>
+          </div>
+          <span class="step flip-trigger" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · Git vs GitHub -->
+    <section class="slide" data-title="Git vs GitHub">
+      <div class="slide-inner center">
+        <h2 class="title">Git vs GitHub</h2>
+        <div class="versus">
+          <figure><img class="vs-logo" src="assets/img/git-icon.png" alt="Git" /><figcaption class="step">Sistema de<br />control de versiones</figcaption></figure>
+          <span class="vs">VS</span>
+          <figure><img class="vs-logo gh" src="assets/img/github.png" alt="GitHub" /><figcaption class="step">Servicio de repositorio<br />en la nube</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 · ¿Qué es un repositorio? -->
+    <section class="slide" data-title="¿Qué es un repositorio?">
+      <img class="deco vine l" src="assets/sprites/vine.png" alt="" /><img class="deco vine r" src="assets/sprites/vine.png" alt="" />
+      <div class="slide-inner center">
+        <h2 class="title">¿Qué es un<br />repositorio?</h2>
+        <div class="bubble"><p class="typewrite">Espacio donde se almacena, gestiona, mantiene y difunde información. En informática se suele ocupar para código fuente de software.</p></div>
+      </div>
+      <img class="deco cactus l" src="assets/sprites/cactus.png" alt="" /><img class="deco cactus r" src="assets/sprites/cactus.png" alt="" />
+      <div class="ground grasstop"></div>
+    </section>
+
+    <!-- 13 · Local y remoto -->
+    <section class="slide" data-title="Local y remoto">
+      <div class="slide-inner">
+        <div class="local-remote">
+          <figure class="lr-local"><img src="assets/sprites/tower.png" alt="" /><figcaption>local</figcaption></figure>
+          <h2 class="title">Local y remoto</h2>
+          <figure class="lr-cloud"><img src="assets/sprites/cloud.png" alt="" /><figcaption>remoto</figcaption></figure>
+        </div>
+      </div>
+      <div class="ground grass"></div>
+    </section>
+
+    <!-- 14 · Alcance de git (en vivo) -->
+    <section class="slide" data-title="Alcance de Git en un repo" data-hints="ls|git status|git init|ls -a">
+      <div class="slide-inner">
+        <h2 class="title md center-text">Alcance de Git en un repo</h2>
+        <div class="live" data-live="folders"></div>
+        <div class="repo-def step">
+          <p>Un repo:</p>
+          <ul class="pix-list cols"><li>almacena</li><li>mantiene</li><li>gestiona</li><li>difunde información</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 · ¿Cómo funciona? -->
+    <section class="slide" data-title="¿Cómo funciona Git?">
+      <div class="slide-inner">
+        <h2 class="title md">¿Cómo funciona Git?</h2>
+        <p class="big step">Git no guarda cambios, guarda <mark>fotos completas</mark> del proyecto en cada versión.</p>
+        <p class="big step">Una <b>snapshot</b> es una captura del estado completo de tu proyecto en un momento específico.</p>
+        <div class="step"><p class="lead">Incluye:</p>
+          <ul class="pix-list"><li>Todos los archivos</li><li>Su contenido exacto</li><li>La estructura de carpetas</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 · Snapshots -->
+    <section class="slide" data-title="Snapshots">
+      <div class="slide-inner">
+        <h2 class="title md">¿Cómo funciona Git?</h2>
+        <p class="center-text">Cada snapshot tiene un identificador único</p>
+        <div class="snapshots">
+          <div class="snap"><h4>Versión 1</h4><code>a1b2a2e2...</code><i class="bar pink"></i><i class="bar green"></i><i class="bar pink"></i><i class="bar pink"></i></div>
+          <div class="snap step"><h4>Versión 2</h4><code>a1e2c9e4...</code><i class="bar blue"></i><i class="bar green"></i><i class="bar pink"></i><i class="bar green"></i></div>
+          <div class="snap step"><h4>Versión 3</h4><code>e1b2c392...</code><i class="bar blue"></i><i class="bar green"></i><i class="bar blue"></i><i class="bar blue"></i></div>
+        </div>
+        <p class="caption step">Cada barra es un archivo: si no cambió, Git reutiliza la misma copia.</p>
+      </div>
+    </section>
+
+    <!-- 17 · Tres estados -->
+    <section class="slide" data-title="Los 3 estados">
+      <div class="slide-inner">
+        <h2 class="title md">¿Cómo funciona Git?</h2>
+        <ol class="states">
+          <li class="step"><img src="assets/sprites/blockWork.png" alt="" /><div><b>🛠 Working Directory</b> (directorio de trabajo): Donde editas archivos.</div></li>
+          <li class="step"><img src="assets/sprites/blockStage.png" alt="" /><div><b>🗃 Staging Area</b> (área de preparación): Donde pones los archivos que quieres “fotografiar” en el commit.</div></li>
+          <li class="step"><img src="assets/sprites/blockRepo.png" alt="" /><div><b>✅ Commit</b>: Git guarda una snapshot de esos archivos exactamente como estaban.</div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 18 · Working → Staging → Repo (en vivo) -->
+    <section class="slide" data-title="git add · git commit" data-hints="git status|edit index.html|git add .|git commit -m &quot;Primera versión&quot;|git restore --staged index.html">
+      <div class="slide-inner">
+        <div class="area-head">
+          <figure class="mini-folder"><img src="assets/sprites/folderSmall.png" alt="" /><figcaption>Carpeta B</figcaption></figure>
+          <div class="cmd-big"><span>&gt; git add .</span><span>&gt; git commit</span></div>
+        </div>
+        <div class="live" data-live="areas"></div>
+      </div>
+    </section>
+
+    <!-- 19 · ¿Qué es un commit? -->
+    <section class="slide" data-title="¿Qué es un commit?">
+      <img class="deco vine l" src="assets/sprites/vine.png" alt="" /><img class="deco vine r" src="assets/sprites/vine.png" alt="" />
+      <div class="slide-inner center">
+        <h2 class="title">¿Qué es un<br />commit?</h2>
+        <div class="bubble"><p class="typewrite">Es la confirmación permanente de una serie de cambios efectuados.</p></div>
+      </div>
+      <img class="deco cactus l" src="assets/sprites/cactus.png" alt="" /><img class="deco cactus r" src="assets/sprites/cactus.png" alt="" />
+      <div class="ground grasstop"></div>
+    </section>
+
+    <!-- 20 · Commits (en vivo) -->
+    <section class="slide" data-title="Commits" data-hints="edit app.js|git add .|git commit -m &quot;Versión 2&quot;|git log --oneline">
+      <div class="slide-inner">
+        <h2 class="title md center-text">Commits</h2>
+        <div class="tabs" data-tabs>
+          <button class="on" data-tab="ex">Ejemplo</button><button data-tab="live">Tu repo en vivo</button>
+        </div>
+        <div class="tab-panel on" data-panel="ex">
+          <svg class="static-graph draw" viewBox="0 0 560 130" role="img" aria-label="Tres commits en línea">
+            <path d="M40 90 H520" pathLength="1" />
+            <text x="10" y="30">Versión 1</text><text x="10" y="50" class="h">a1b2a2e2...</text>
+            <text x="215" y="30">Versión 2</text><text x="215" y="50" class="h">a1e2c9e4...</text>
+            <text x="440" y="30">Versión 3</text><text x="440" y="50" class="h">e1b2c392...</text>
+            <circle cx="40" cy="90" r="20" class="blue" style="--d:.2s" /><circle cx="270" cy="90" r="20" class="blue" style="--d:.6s" /><circle cx="500" cy="90" r="20" class="blue" style="--d:1s" />
+          </svg>
+        </div>
+        <div class="tab-panel" data-panel="live"><div class="live" data-live="graph"></div></div>
+      </div>
+    </section>
+
+    <!-- 21 · DevQuest -->
+    <section class="slide" data-title="DevQuest">
+      <div class="slide-inner center">
+        <h2 class="title">DevQuest</h2>
+        <img class="qr" src="assets/img/devquest-qr.png" alt="Código QR de DevQuest" />
+      </div>
+    </section>
+
+    <!-- 22 · Branches (en vivo) -->
+    <section class="slide" data-title="Branches" data-hints="git branch desarrollo|git checkout desarrollo|edit style.css|git commit -am &quot;Nuevo estilo&quot;|git branch">
+      <div class="slide-inner">
+        <h2 class="title md center-text">Branches</h2>
+        <p class="center-text def"><i>Una branch es simplemente un puntero a una línea de desarrollo.</i></p>
+        <div class="tabs" data-tabs>
+          <button class="on" data-tab="ex">Ejemplo</button><button data-tab="live">Tu repo en vivo</button>
+        </div>
+        <div class="tab-panel on" data-panel="ex">
+          <svg class="static-graph draw" viewBox="0 0 520 230" role="img" aria-label="Ramas producción, desarrollo y pruebas">
+            <path d="M40 40 H420" pathLength="1" /><path d="M140 120 H370 L480 118" pathLength="1" />
+            <path d="M40 40 C40 95 90 120 140 120" pathLength="1" /><path d="M370 120 C410 115 425 80 420 40" pathLength="1" />
+            <path d="M140 120 C150 175 200 200 255 200" pathLength="1" /><path d="M255 200 C320 200 365 165 370 120" pathLength="1" />
+            <text x="230" y="32" class="lbl">PRODUCCION</text><text x="255" y="110" class="lbl">DESARROLLO</text><text x="255" y="178" class="lbl">PRUEBAS</text>
+            <circle cx="40" cy="40" r="17" class="green" style="--d:.1s" /><circle cx="420" cy="40" r="17" class="green" style="--d:1.2s" />
+            <circle cx="140" cy="120" r="17" class="blue" style="--d:.4s" /><circle cx="370" cy="120" r="17" class="blue" style="--d:1s" /><circle cx="480" cy="118" r="17" class="blue" style="--d:1.4s" />
+            <circle cx="255" cy="200" r="17" class="plum" style="--d:.7s" />
+          </svg>
+        </div>
+        <div class="tab-panel" data-panel="live"><div class="live" data-live="graph"></div></div>
+      </div>
+    </section>
+
+    <!-- 23 · Merge (en vivo) -->
+    <section class="slide" data-title="Merge" data-hints="git checkout master|edit index.html|git commit -am &quot;Cambio en master&quot;|git merge desarrollo|git log --oneline --all">
+      <div class="slide-inner">
+        <h2 class="title md center-text">Merge</h2>
+        <div class="tabs" data-tabs>
+          <button class="on" data-tab="ex">Ejemplo</button><button data-tab="live">Tu repo en vivo</button>
+        </div>
+        <div class="tab-panel on" data-panel="ex">
+          <svg class="static-graph draw merge" viewBox="0 0 520 230" role="img" aria-label="Las ramas se fusionan de vuelta">
+            <path d="M40 40 H420" pathLength="1" /><path d="M140 120 H370 L480 118" pathLength="1" />
+            <path d="M40 40 C40 95 90 120 140 120" pathLength="1" /><path class="flow" d="M370 120 C410 115 425 80 420 40" pathLength="1" />
+            <path d="M140 120 C150 175 200 200 255 200" pathLength="1" /><path class="flow" d="M255 200 C320 200 365 165 370 120" pathLength="1" />
+            <text x="230" y="32" class="lbl">PRODUCCION</text><text x="255" y="110" class="lbl">DESARROLLO</text><text x="255" y="178" class="lbl">PRUEBAS</text>
+            <circle cx="40" cy="40" r="17" class="green" style="--d:.1s" /><circle cx="420" cy="40" r="17" class="green pulse" style="--d:1.2s" />
+            <circle cx="140" cy="120" r="17" class="blue" style="--d:.4s" /><circle cx="370" cy="120" r="17" class="blue pulse" style="--d:1s" /><circle cx="480" cy="118" r="17" class="blue" style="--d:1.4s" />
+            <circle cx="255" cy="200" r="17" class="plum" style="--d:.7s" />
+          </svg>
+        </div>
+        <div class="tab-panel" data-panel="live"><div class="live" data-live="graph"></div></div>
+      </div>
+    </section>
+
+    <!-- 24 · Equipo de devs -->
+    <section class="slide" data-title="Ramas en equipo">
+      <div class="slide-inner center">
+        <svg class="static-graph draw team" viewBox="0 0 560 320" role="img" aria-label="Master, desarrollo y ramas dev1, dev2 y dev3">
+          <path d="M25 25 H535" pathLength="1" /><path d="M55 80 H515" pathLength="1" />
+          <path d="M140 150 H340" pathLength="1" /><path d="M135 215 L235 218 H340" pathLength="1" /><path d="M135 290 H340" pathLength="1" />
+          <path d="M25 25 C25 60 35 80 55 80" pathLength="1" />
+          <path d="M55 80 C60 130 100 150 140 150" pathLength="1" /><path d="M55 80 C58 170 90 215 135 215" pathLength="1" /><path d="M55 80 C55 230 100 290 135 290" pathLength="1" />
+          <path d="M340 150 C380 150 385 120 385 80" pathLength="1" /><path d="M340 218 C400 210 440 150 450 80" pathLength="1" /><path d="M340 290 C430 270 500 170 515 80" pathLength="1" />
+          <path d="M515 80 C530 70 535 50 535 25" pathLength="1" />
+          <text x="270" y="17" class="lbl">MASTER</text><text x="280" y="72" class="lbl">DESARROLLO</text>
+          <text x="240" y="132" class="lbl">DEV1</text><text x="240" y="200" class="lbl">DEV2</text><text x="240" y="273" class="lbl">DEV3</text>
+          <circle cx="25" cy="25" r="15" class="yellow" style="--d:.1s" /><circle cx="535" cy="25" r="15" class="yellow" style="--d:1.6s" />
+          <circle cx="55" cy="80" r="15" class="green" style="--d:.3s" /><circle cx="385" cy="80" r="15" class="green" style="--d:1.1s" /><circle cx="450" cy="80" r="15" class="green" style="--d:1.25s" /><circle cx="515" cy="80" r="15" class="green" style="--d:1.4s" />
+          <circle cx="140" cy="150" r="15" class="blue" style="--d:.5s" /><circle cx="240" cy="150" r="15" class="blue" style="--d:.6s" /><circle cx="340" cy="150" r="15" class="blue" style="--d:.7s" />
+          <circle cx="135" cy="215" r="15" class="purple" style="--d:.55s" /><circle cx="235" cy="218" r="15" class="purple" style="--d:.65s" /><circle cx="340" cy="218" r="15" class="purple" style="--d:.75s" />
+          <circle cx="135" cy="290" r="15" class="red" style="--d:.6s" /><circle cx="240" cy="290" r="15" class="red" style="--d:.7s" /><circle cx="340" cy="290" r="15" class="red" style="--d:.8s" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- 25 · Regresar en el tiempo (en vivo) -->
+    <section class="slide" data-title="Commit hash y regresar en el tiempo" data-hints="git log|git log --oneline|git checkout {hash1}|git checkout master">
+      <div class="slide-inner">
+        <h2 class="title md center-text">Commit hash y regresar<br />en el tiempo</h2>
+        <div class="live" data-live="graph"></div>
+        <ul class="cmd-list">
+          <li>&gt; git commit -m “mensaje de confirmación”</li>
+          <li>&gt; git log</li>
+          <li>&gt; git checkout <span class="ph">commit hash</span></li>
+          <li>&gt; git checkout <span class="ph">branch</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 26 · Conectar a la nube -->
+    <section class="slide" data-title="Conectar a un repo en la nube">
+      <div class="slide-inner">
+        <h2 class="title md center-text">Conectar a un repo en<br />la nube o en red</h2>
+        <div class="connect">
+          <figure class="c1"><img src="assets/sprites/folderSmall.png" alt="" /><figcaption>Carpeta B</figcaption></figure>
+          <img class="c2 sprite" src="assets/sprites/arrowGreen.png" alt="" />
+          <figure class="c3"><img src="assets/sprites/gitFolder.png" alt="" /><figcaption>Carpeta B</figcaption></figure>
+          <img class="c4 sprite" src="assets/sprites/arrowBlue.png" alt="" />
+          <img class="c5" src="assets/sprites/cloudBig.png" alt="Nube" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 27 · git remote add -->
+    <section class="slide" data-title="git remote add origin" data-hints="git remote add origin https://github.com/tu-usuario/carpeta-b.git|git remote -v">
+      <div class="slide-inner">
+        <p class="cmd-hero">&gt; git remote add <span class="k-red">origin</span> <span class="k-purple">URL</span></p>
+        <div class="live" data-live="remote"></div>
+      </div>
+    </section>
+
+    <!-- 28 · git push -->
+    <section class="slide" data-title="git push origin master" data-hints="git push origin master|edit app.js|git commit -am &quot;Más cambios&quot;|git push origin master">
+      <div class="slide-inner">
+        <p class="cmd-hero">&gt; git push <span class="k-red">origin</span> <span class="k-maroon">master</span></p>
+        <div class="live" data-live="remote"></div>
+      </div>
+    </section>
+
+    <!-- 29 · git pull -->
+    <section class="slide" data-title="git pull origin master" data-hints="companero|git status|git pull origin master|git log --oneline">
+      <div class="slide-inner">
+        <p class="cmd-hero">&gt; git pull <span class="k-red">origin</span> <span class="k-maroon">master</span></p>
+        <div class="live" data-live="remote"></div>
+      </div>
+    </section>
+
+    <!-- 30 · git clone -->
+    <section class="slide" data-title="git clone URL" data-hints="cd ~|git clone {seed}|ls|cd proyecto|git log --oneline">
+      <div class="slide-inner">
+        <p class="cmd-hero">&gt; git clone <span class="k-green">URL</span></p>
+        <div class="live" data-live="folders"></div>
+      </div>
+    </section>
+
+    <!-- 31 · Pull request -->
+    <section class="slide" data-title="¿Qué es un pull request?">
+      <img class="deco vine l" src="assets/sprites/vine.png" alt="" /><img class="deco vine r" src="assets/sprites/vine.png" alt="" />
+      <div class="slide-inner center">
+        <h2 class="title">¿Qué es un pull<br />request?</h2>
+        <div class="bubble"><p class="typewrite">Validar la fusión de una rama a otra. Se ocupa comúnmente cuando queremos agregar cambios a un repo que no es nuestro.</p></div>
+      </div>
+      <img class="deco cactus l" src="assets/sprites/cactus.png" alt="" /><img class="deco cactus r" src="assets/sprites/cactus.png" alt="" />
+      <div class="ground grasstop"></div>
+    </section>
+
+    <!-- 32 · Git flow: no a master -->
+    <section class="slide" data-title="Git flow · No a master">
+      <div class="slide-inner">
+        <div class="flow-top">
+          <div class="no-master"><img src="assets/sprites/cloud.png" alt="" /><span>NO A MASTER</span></div>
+          <h2 class="title md">Git flow</h2>
+        </div>
+        <div class="flow-devs">
+          <figure style="--i:0"><img class="up" src="assets/sprites/arrowUp.png" alt="" /><img class="who" src="assets/sprites/charBoy.png" alt="" /><img class="gf" src="assets/sprites/gitFolder.png" alt="" /></figure>
+          <figure style="--i:1"><img class="up" src="assets/sprites/arrowUp.png" alt="" /><img class="who" src="assets/sprites/charBlonde.png" alt="" /><img class="gf" src="assets/sprites/gitFolder.png" alt="" /></figure>
+          <figure style="--i:2"><img class="up" src="assets/sprites/arrowUp.png" alt="" /><img class="who" src="assets/sprites/kid.png" alt="" /><img class="gf" src="assets/sprites/gitFolder.png" alt="" /></figure>
+          <figure style="--i:3"><img class="up" src="assets/sprites/arrowUp.png" alt="" /><img class="who" src="assets/sprites/cape.png" alt="" /><img class="gf" src="assets/sprites/gitFolder.png" alt="" /></figure>
+        </div>
+      </div>
+      <div class="ground grass"></div>
+    </section>
+
+    <!-- 33 · Git flow ramas -->
+    <section class="slide" data-title="Git flow · Ramas">
+      <div class="slide-inner">
+        <div class="flow-head"><img src="assets/sprites/folderSmall.png" alt="" /><h2 class="title md">Git flow</h2></div>
+        <svg class="static-graph draw" viewBox="0 0 520 240" role="img" aria-label="Master no, desarrollo sí, dev sí">
+          <path d="M30 50 H480" pathLength="1" /><path d="M140 130 H360" pathLength="1" />
+          <path d="M30 50 C30 105 80 130 140 130" pathLength="1" /><path d="M360 130 C420 125 480 100 480 50" pathLength="1" />
+          <path d="M140 130 C150 185 200 210 250 210" pathLength="1" /><path d="M250 210 C310 210 355 180 360 130" pathLength="1" />
+          <g class="tag-no"><circle cx="196" cy="34" r="9" /><text x="196" y="38">✕</text></g><text x="260" y="40" class="lbl">MASTER</text>
+          <g class="tag-ok"><circle cx="182" cy="113" r="9" /><text x="182" y="117">✓</text></g><text x="265" y="118" class="lbl">DESARROLLO</text>
+          <g class="tag-ok"><circle cx="225" cy="185" r="9" /><text x="225" y="189">✓</text></g><text x="255" y="190" class="lbl">DEV</text>
+          <circle cx="30" cy="50" r="19" class="green" style="--d:.1s" /><circle cx="480" cy="50" r="19" class="green" style="--d:1.3s" />
+          <circle cx="140" cy="130" r="19" class="blue" style="--d:.4s" /><circle cx="360" cy="130" r="19" class="blue" style="--d:1s" />
+          <circle cx="250" cy="210" r="19" class="plum" style="--d:.7s" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- 34 · Bibliografía -->
+    <section class="slide" data-title="Bibliografía">
+      <div class="slide-inner">
+        <h2 class="title md center-text">Bibliografía</h2>
+        <ul class="biblio">
+          <li>Silva, L. F. W. (2008). Los sistemas de control de versiones. <i>Revista Vínculos, 5</i>(1), 63-72.</li>
+          <li>Tello, L. E., Sosa, C. M., &amp; Leal, D. A. T. (2012). Revisión de los sistemas de control de versiones utilizados en el desarrollo de software. <i>Revista Ingenierías USBmed, 3</i>(1), 74-81.</li>
+          <li>Durante Lerate, R. M., Pastrana González, L., Recio Quijano, P., &amp; Sales Montes, N. (2010). <i>Sistemas para el Control de Versiones.</i></li>
+          <li>Git - Una breve historia de Git. (n.d.). <a href="https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Una-breve-historia-de-Git" target="_blank" rel="noopener">https://git-scm.com/book/es/v2/Inicio---Sobre-el-Control-de-Versiones-Una-breve-historia-de-Git</a></li>
+          <li>Git. (n.d.). <a href="https://git-scm.com/" target="_blank" rel="noopener">https://git-scm.com/</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- controles del escenario -->
+    <div class="dock">
+      <div class="hints" id="hints"></div>
+    </div>
+    <div class="progress" id="progress"></div>
+  </section>
+
+  <!-- ============================ TERMINAL ============================ -->
+  <aside class="terminal" id="terminal" aria-label="Terminal"></aside>
+</main>
+
+<!-- índice -->
+<div class="index-panel" id="indexPanel" hidden>
+  <div class="index-box">
+    <div class="index-head"><b>Índice</b><button id="btnIndexClose" aria-label="Cerrar">✕</button></div>
+    <ol id="indexList"></ol>
+    <p class="index-keys"><kbd>←</kbd><kbd>→</kbd> navegar · <kbd>T</kbd> terminal · <kbd>F</kbd> pantalla completa · <kbd>+</kbd><kbd>−</kbd><kbd>0</kbd> zoom de la diapositiva · <kbd>Esc</kbd> salir de la terminal · <kbd>Alt</kbd>+<kbd>←/→</kbd> navegar desde la terminal</p>
+  </div>
+</div>
+
+<div class="zoom-tip" id="zoomTip" aria-live="polite"></div>
+
+<script src="js/git.js"></script>
+<script src="js/terminal.js"></script>
+<script src="js/visuals.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
